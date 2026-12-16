@@ -1,1 +1,979 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#35121d">
+<title>Rasyid & Selfia | Wedding Invitation</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&family=Italianno&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --wine: #511e2b;
+  --wine-dark: #35121d;
+  --wine-soft: #784b50;
+  --ivory: #f7f2e9;
+  --ivory-dark: #eee5d8;
+  --gold: #b99a69;
+  --gold-light: #d8c49d;
+  --ink: #352b29;
+  --muted: #82756b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.section {
+  position: relative;
+  padding: 100px 24px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.section-inner {
+  width: 100%;
+  max-width: 760px;
+  margin: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 9vw, 65px);
+  font-weight: 500;
+  line-height: 1.05;
+  color: var(--wine);
+}
+
+.section-description {
+  max-width: 480px;
+  margin: 20px auto 0;
+  font-size: 12px;
+  line-height: 2.1;
+  color: var(--muted);
+}
+
+.gold-line {
+  width: 55px;
+  height: 1px;
+  background: var(--gold);
+  margin: 25px auto;
+}
+
+.ornament {
+  width: 90px;
+  height: 22px;
+  margin: 0 auto 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ornament::before,
+.ornament::after {
+  content: "";
+  width: 29px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.ornament span {
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--gold);
+  transform: rotate(45deg);
+}
+
+.texture {
+  background-image:
+    radial-gradient(rgba(122,91,62,.07) .7px, transparent .7px);
+  background-size: 8px 8px;
+}
+
+/* COVER */
+
+.cover {
+  min-height: 100svh;
+  background: var(--wine-dark);
+  color: var(--ivory);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 35px 22px;
+  overflow: hidden;
+}
+
+.cover-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .43;
+  filter: saturate(.75);
+}
+
+.cover-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(31,12,19,.65),
+    rgba(31,12,19,.35),
+    rgba(31,12,19,.83)
+  );
+}
+
+.cover-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 650px;
+  padding: 75px 20px;
+  border: 1px solid rgba(216,196,157,.55);
+  outline: 1px solid rgba(216,196,157,.25);
+  outline-offset: 8px;
+}
+
+.cover-kicker {
+  color: var(--gold-light);
+  letter-spacing: 5px;
+  font-size: 9px;
+  text-transform: uppercase;
+  margin-bottom: 30px;
+}
+
+.cover-names {
+  font-family: 'Italianno', cursive;
+  font-size: clamp(76px, 17vw, 115px);
+  line-height: .82;
+  color: #fff9ed;
+}
+
+.cover-amp {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 31px;
+  color: var(--gold-light);
+  margin: 12px 0;
+}
+
+.cover-date {
+  margin-top: 35px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  letter-spacing: 3px;
+  color: #f3e7d1;
+}
+
+.cover-small {
+  margin-top: 12px;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: rgba(255,255,255,.75);
+}
+
+.open-button {
+  margin-top: 42px;
+  padding: 15px 30px;
+  border: 1px solid var(--gold-light);
+  color: #fff8ec;
+  background: rgba(255,255,255,.05);
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  transition: .3s;
+}
+
+.open-button:hover {
+  background: var(--gold);
+  color: var(--wine-dark);
+}
+
+/* OPENING */
+
+.opening {
+  background-color: var(--ivory);
+  background-image:
+    radial-gradient(ellipse at 10% 10%, rgba(185,154,105,.14), transparent 38%),
+    radial-gradient(ellipse at 90% 90%, rgba(81,30,43,.07), transparent 38%),
+    radial-gradient(rgba(122,91,62,.06) .7px, transparent .7px);
+  background-size: auto, auto, 8px 8px;
+}
+
+.bismillah {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  color: var(--wine);
+  margin-bottom: 35px;
+}
+
+.verse {
+  max-width: 540px;
+  margin: 25px auto;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px;
+  line-height: 1.7;
+  font-style: italic;
+  color: var(--wine-soft);
+}
+
+.verse-ref {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--gold);
+}
+
+/* COUPLE */
+
+.couple {
+  background-color: var(--ivory-dark);
+  background-image:
+    linear-gradient(135deg, rgba(255,255,255,.38), transparent 50%),
+    radial-gradient(rgba(122,91,62,.06) .7px, transparent .7px);
+  background-size: auto, 8px 8px;
+}
+
+.couple-photo {
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  margin: 38px auto 45px;
+  padding: 8px;
+  background: #fffaf1;
+  border: 1px solid rgba(185,154,105,.65);
+  box-shadow: 0 15px 40px rgba(62,35,29,.12);
+}
+
+.couple-names {
+  max-width: 520px;
+  margin: auto;
+}
+
+.couple-role {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.couple-person h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(27px, 6vw, 39px);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--wine);
+}
+
+.couple-parents {
+  margin-top: 13px;
+  font-size: 11px;
+  line-height: 2;
+  color: var(--muted);
+}
+
+.couple-amp {
+  font-family: 'Italianno', cursive;
+  font-size: 55px;
+  color: var(--gold);
+  margin: 5px 0;
+}
+
+/* INVITATION */
+
+.invitation {
+  background-color: var(--ivory);
+  background-image:
+    radial-gradient(ellipse at 10% 10%, rgba(185,154,105,.13), transparent 38%),
+    radial-gradient(ellipse at 90% 90%, rgba(81,30,43,.07), transparent 38%),
+    radial-gradient(rgba(122,91,62,.06) .7px, transparent .7px);
+  background-size: auto, auto, 8px 8px;
+}
+
+.invitation-text {
+  max-width: 550px;
+  margin: 28px auto 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2.2;
+}
+
+/* COUNTDOWN */
+
+.countdown {
+  background: var(--wine);
+  color: var(--ivory);
+}
+
+.countdown .section-title,
+.rsvp .section-title,
+.closing .section-title {
+  color: var(--ivory);
+}
+
+.countdown .section-description,
+.rsvp .section-description {
+  color: rgba(255,255,255,.72);
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  max-width: 500px;
+  margin: 40px auto 0;
+}
+
+.time-box {
+  padding: 20px 5px;
+  border: 1px solid rgba(216,196,157,.45);
+  background: rgba(255,255,255,.035);
+}
+
+.time-box strong {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(34px, 8vw, 48px);
+  font-weight: 500;
+  color: var(--gold-light);
+}
+
+.time-box span {
+  display: block;
+  margin-top: 5px;
+  font-size: 8px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.75);
+}
+
+/* EVENT */
+
+.event {
+  background-color: var(--ivory-dark);
+  background-image:
+    linear-gradient(135deg, rgba(255,255,255,.35), transparent 50%),
+    radial-gradient(rgba(122,91,62,.06) .7px, transparent .7px);
+  background-size: auto, 8px 8px;
+}
+
+.event-card {
+  max-width: 540px;
+  margin: 45px auto 0;
+  padding: 45px 25px;
+  background: rgba(255,252,245,.8);
+  border: 1px solid rgba(185,154,105,.65);
+  box-shadow: 0 12px 35px rgba(62,35,29,.07);
+}
+
+.event-label {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.event-day {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 29px;
+  color: var(--wine);
+  margin: 15px 0 5px;
+}
+
+.event-date {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 55px;
+  color: var(--wine);
+  line-height: 1;
+}
+
+.event-month {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--wine-soft);
+  margin-top: 8px;
+}
+
+.event-divider {
+  width: 45px;
+  height: 1px;
+  background: var(--gold);
+  margin: 27px auto;
+}
+
+.event-time {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  color: var(--wine);
+}
+
+.event-address {
+  margin-top: 20px;
+  font-size: 11px;
+  line-height: 2;
+  color: var(--muted);
+}
+
+.map-button,
+.rsvp-button {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 15px 25px;
+  background: var(--wine);
+  color: var(--ivory);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: 1px solid var(--wine);
+  transition: .3s;
+}
+
+.map-button:hover,
+.rsvp-button:hover {
+  background: transparent;
+  color: var(--wine);
+}
+
+/* GALLERY */
+
+.gallery {
+  background-color: var(--ivory);
+  background-image:
+    radial-gradient(ellipse at 10% 10%, rgba(185,154,105,.13), transparent 38%),
+    radial-gradient(ellipse at 90% 90%, rgba(81,30,43,.07), transparent 38%),
+    radial-gradient(rgba(122,91,62,.06) .7px, transparent .7px);
+  background-size: auto, auto, 8px 8px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+  margin-top: 45px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  padding: 5px;
+  background: #fffaf1;
+  border: 1px solid rgba(185,154,105,.5);
+  box-shadow: 0 8px 24px rgba(62,35,29,.08);
+}
+
+.gallery-grid img:first-child {
+  grid-column: span 2;
+  aspect-ratio: 16 / 10;
+}
+
+/* RSVP */
+
+.rsvp {
+  background: var(--wine);
+  color: var(--ivory);
+}
+
+/* GIFT */
+
+.gift {
+  background-color: var(--ivory);
+  background-image:
+    radial-gradient(ellipse at 10% 10%, rgba(185,154,105,.13), transparent 38%),
+    radial-gradient(ellipse at 90% 90%, rgba(81,30,43,.07), transparent 38%),
+    radial-gradient(rgba(122,91,62,.06) .7px, transparent .7px);
+  background-size: auto, auto, 8px 8px;
+}
+
+.bank-card {
+  max-width: 420px;
+  margin: 40px auto 0;
+  padding: 35px 25px;
+  background: linear-gradient(140deg, #5a2633, #35121d);
+  color: var(--ivory);
+  text-align: left;
+  box-shadow: 0 12px 35px rgba(62,35,29,.13);
+}
+
+.bank-label {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--gold-light);
+  text-transform: uppercase;
+}
+
+.bank-number {
+  margin-top: 28px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  letter-spacing: 2px;
+  overflow-wrap: anywhere;
+}
+
+.bank-owner {
+  margin-top: 8px;
+  font-size: 10px;
+  color: rgba(255,255,255,.75);
+}
+
+.copy-button {
+  margin-top: 25px;
+  padding: 11px 18px;
+  border: 1px solid var(--gold-light);
+  color: var(--ivory);
+  background: transparent;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* CLOSING */
+
+.closing {
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--wine-dark);
+  color: var(--ivory);
+}
+
+.closing-name {
+  font-family: 'Italianno', cursive;
+  font-size: clamp(65px, 15vw, 95px);
+  color: var(--gold-light);
+  line-height: 1;
+  margin-top: 30px;
+}
+
+.closing-date {
+  font-size: 9px;
+  letter-spacing: 4px;
+  margin-top: 25px;
+  color: rgba(255,255,255,.7);
+}
+
+.footer {
+  padding: 22px;
+  text-align: center;
+  background: #261019;
+  color: rgba(255,255,255,.5);
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+/* MUSIC */
+
+.music-button {
+  position: fixed;
+  z-index: 20;
+  bottom: 20px;
+  right: 18px;
+  width: 45px;
+  height: 45px;
+  border: 1px solid var(--gold-light);
+  border-radius: 50%;
+  background: var(--wine);
+  color: var(--ivory);
+  font-size: 17px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 5px 18px rgba(0,0,0,.18);
+}
+
+/* ANIMATION */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  .section {
+    padding: 85px 22px;
+  }
+
+  .cover-content {
+    padding: 65px 15px;
+  }
+
+  .couple-photo {
+    aspect-ratio: 4 / 5;
+  }
+
+  .event-card {
+    padding: 38px 18px;
+  }
+
+  .countdown-grid {
+    gap: 7px;
+  }
+
+  .time-box {
+    padding: 16px 3px;
+  }
+
+  .time-box span {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+}
+
+@media (min-width: 700px) {
+  .couple-photo {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- COVER -->
+<header class="cover" id="home">
+  <img class="cover-image" src="cover.jpg" alt="Rasyid dan Selfia">
+  <div class="cover-overlay"></div>
+
+  <div class="cover-content">
+    <p class="cover-kicker">The Wedding Celebration</p>
+
+    <div class="cover-names">
+      Rasyid
+      <span class="cover-amp">&</span>
+      Fia
+    </div>
+
+    <p class="cover-date">24 · 01 · 2027</p>
+    <p class="cover-small">PEMATANGSIANTAR · SUMATERA UTARA</p>
+
+    <button class="open-button" onclick="openInvitation()">
+      Open Invitation
+    </button>
+  </div>
+</header>
+
+<main id="invitation-content" style="display:none;">
+
+<!-- OPENING -->
+<section class="section opening texture">
+  <div class="section-inner reveal">
+    <div class="ornament"><span></span></div>
+
+    <p class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+
+    <p class="eyebrow">With grateful hearts</p>
+
+    <h2 class="section-title">
+      Assalamu’alaikum<br>
+      Warahmatullahi Wabarakatuh
+    </h2>
+
+    <p class="section-description">
+      With the blessings and grace of Allah SWT, we joyfully invite
+      you to celebrate the beginning of our new journey together.
+    </p>
+
+    <div class="gold-line"></div>
+
+    <p class="verse">
+      “And among His signs is that He created for you spouses
+      from among yourselves, that you may find tranquility in them;
+      and He placed between you affection and mercy.”
+    </p>
+
+    <p class="verse-ref">QS. AR-RUM : 21</p>
+  </div>
+</section>
+
+<!-- THE COUPLE -->
+<section class="section couple texture">
+  <div class="section-inner reveal">
+
+    <p class="eyebrow">Together as One</p>
+    <h2 class="section-title">The Couple</h2>
+
+    <div class="gold-line"></div>
+
+    <img
+      src="foto1.jpg"
+      class="couple-photo"
+      alt="Rasyid and Selfia"
+    >
+
+    <div class="couple-names">
+
+      <div class="couple-person">
+        <p class="couple-role">The Groom</p>
+        <h3>Rasyid Imam Ghani DamanikK</h3>
+        <p class="couple-parents">
+          Son of<br>
+          QOMARUDDINNUR DAMANIK<br>
+          & IKA WAHYUNINGSIH
+        </p>
+      </div>
+
+      <div class="couple-amp">&</div>
+
+      <div class="couple-person">
+        <p class="couple-role">The Bride</p>
+        <h3>Selfia Ningsih</h3>
+        <p class="couple-parents">
+          Daughter of<br>
+          BAHRI<br>
+          & SAMSIAH HUTAGAOL
+        </p>
+      </div>
+
+    </div>
+
+    <p class="section-description">
+      Two different stories, now becoming one beautiful journey.
+    </p>
+
+  </div>
+</section>
+
+<!-- INVITATION -->
+<section class="section invitation texture">
+  <div class="section-inner reveal">
+    <div class="ornament"><span></span></div>
+
+    <p class="eyebrow">A Special Day</p>
+    <h2 class="section-title">The Beginning<br>of Forever</h2>
+
+    <div class="gold-line"></div>
+
+    <p class="invitation-text">
+      It would mean so much to us to have you there as we begin
+      this new chapter of our lives. Your presence and prayers
+      would make our special day even more meaningful.
+      <br><br>
+      With love, we invite you to join our wedding celebration.
+    </p>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section class="section countdown">
+  <div class="section-inner reveal">
+    <p class="eyebrow">Save the Date</p>
+    <h2 class="section-title">Counting Down</h2>
+
+    <p class="section-description">
+      Until the day our forever begins.
+    </p>
+
+    <div class="countdown-grid">
+      <div class="time-box">
+        <strong id="days">00</strong>
+        <span>Days</span>
+      </div>
+
+      <div class="time-box">
+        <strong id="hours">00</strong>
+        <span>Hours</span>
+      </div>
+
+      <div class="time-box">
+        <strong id="minutes">00</strong>
+        <span>Minutes</span>
+      </div>
+
+      <div class="time-box">
+        <strong id="seconds">00</strong>
+        <span>Seconds</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENT -->
+<section class="section event texture">
+  <div class="section-inner reveal">
+    <p class="eyebrow">Wedding Celebration</p>
+    <h2 class="section-title">The Wedding Day</h2>
+
+    <p class="section-description">
+      A day to celebrate love, togetherness, and a lifetime promise.
+    </p>
+
+    <div class="event-card">
+      <p class="event-label">Sunday</p>
+      <p class="event-date">24</p>
+      <p class="event-month">JANUARY 2027</p>
+
+      <div class="event-divider"></div>
+
+      <p class="event-label">Time</p>
+      <p class="event-time">09.00 WIB – Finished</p>
+
+      <div class="event-divider"></div>
+
+      <p class="event-label">Venue</p>
+      <p class="event-day">The Groom's Residence</p>
+
+      <p class="event-address">
+        Jalan Jawa No. 55A,<br>
+        Kel. Bantan, Kec. Siantar Barat,<br>
+        Pematangsiantar, Sumatera Utara.
+      </p>
+
+      <a class="map-button"
+        href="https://maps.app.goo.gl/bJZiDnPLmTUNfyh19"
+        target="_blank" rel="noopener">
+        View Location
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section gallery texture">
+  <div class="section-inner reveal">
+    <p class="eyebrow">Our Moments</p>
+    <h2 class="section-title">A Story in Pictures</h2>
+
+    <p class="section-description">
+      Every photograph holds a moment,
+      and every moment becomes part of our story.
+    </p>
+
+    <div class="gallery-grid">
+      <img src="foto2.jpg" alt="Rasyid and Fia">
+      <img src="foto3.jpg" alt="Rasyid and Fia">
+      <img src="foto4.jpg" alt="Rasyid and Fia">
+    </div>
+  </div>
+</section>
+
+<!-- RSVP -->
+<section class="section rsvp">
+  <div class="section-inner reveal">
+    <div class="ornament"><span></span></div>
+
+    <p class="eyebrow">We Would Love to See You</p>
+    <h2 class="section-title">
+      Your Presence<br>Means Everything
+    </h2>
+
+    <p class="section-description">
+      Kindly let us know if you will be joining us.
+      We look forward to celebrating this special day with you.
+    </p>
+
+    <!-- GANTI LINK INI DENGAN LINK GOOGLE FORMS -->
+    <a class="rsvp-button"
+       href="https://forms.google.com/"
+       target="_blank" rel="noopener">
+      Confirm Attendance
+    </a>
+  </div>
+</section>
+
+<!-- WEDDING GIFT -->
+<section class="section gift texture">
+  <div class="section-inner reveal">
+    <p class="eyebrow">A Token of Love</p>
+    <h2 class="section-title">Wedding Gift</h2>
+
+    <p class="section-description">
+      Your presence is the greatest gift.
+      For those who wish to share a little blessing,
+      you may find the details below.
+    </p>
+
+    <div class="bank-card">
+      <p class="bank-label">Bank Transfer</p>
+
+      <p class="event-label" style="margin-top:25px;color:#d8c49d;">
+        BANK NAME
+      </p>
+
+      <p class="bank-number" id="accountNumber">
+        8645343090 
+      </p>
+
+      <p class="bank-owner">
+        A/N: RASYID IMAM GHANI DAMANIK
+      </p>
+
+      <button class="copy-button" onclick="copyAccount()">
+        8645343090 
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="section closing">
+  <div class="section-inner reveal">
+    <div class="ornament"><span></span></div>
+
+    <p class="eyebrow">With Love & Gratitude</p>
+
+    <h2 class="section-title">
+      We Can't Wait<br>to Celebrate With You
+    </h2>
+
+    <p class="section-description" style="color:rgba(255,255,255,.7);">
+      Thank you for being part of our
